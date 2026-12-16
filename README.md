@@ -1,77 +1,119 @@
-# UK Business Intelligence
+<div align="center">
+  <img src="branding/logo-full.png" alt="UK Business Intelligence" width="300">
 
-A senior-facing prospecting dashboard for discovering, enriching and scoring newly incorporated UK companies.
+  <h1>Turn new company data into your next opportunity.</h1>
 
-## Live demo
+  <p>A focused prospecting dashboard for discovering, understanding and prioritising newly incorporated UK businesses.</p>
 
-[![Open UK Business Intelligence](docs/dashboard-preview.png)](https://uk-business-intelligence.onrender.com/)
+  <p>
+    <a href="https://uk-business-intelligence.onrender.com/"><strong>🚀 Open the live app</strong></a>
+    &nbsp;·&nbsp;
+    <a href="#getting-started">Get started locally</a>
+    &nbsp;·&nbsp;
+    <a href="#how-it-works">How it works</a>
+  </p>
 
-**[View the live application](https://uk-business-intelligence.onrender.com/)**
+  <p>
+    <img alt="Node.js" src="https://img.shields.io/badge/Node.js-Express-339933?logo=nodedotjs&logoColor=white">
+    <img alt="Frontend" src="https://img.shields.io/badge/Frontend-Vite-646CFF?logo=vite&logoColor=white">
+    <img alt="Database" src="https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white">
+    <img alt="License" src="https://img.shields.io/badge/License-MIT-blue.svg">
+  </p>
+</div>
 
-The dashboard combines Companies House data, public website contact discovery and lead scoring to help identify promising UK business opportunities.
+<a href="https://uk-business-intelligence.onrender.com/">
+  <img src="docs/dashboard-preview.png" alt="Preview of the UK Business Intelligence prospecting dashboard">
+</a>
 
-## Stack
-- Node.js + Express
-- Vite + vanilla JS frontend
-- SQLite via better-sqlite3
-- Companies House REST API
-- Public website email discovery using server-side HTML parsing
+## Find the signal in newly incorporated companies
 
-## Important
-The application never guesses email addresses. It only stores email addresses found on publicly accessible business pages. It does not bypass authentication, robots controls, paywalls, or private areas.
+UK Business Intelligence brings public company information and prospecting tools together in one workspace. Discover newly incorporated businesses, enrich company profiles with publicly listed contact details, and use transparent lead scores to decide where to focus.
 
-## Setup
-1. `npm install`
-2. Copy `.env.example` to `.env`
-3. Add a Companies House API key to `COMPANIES_HOUSE_API_KEY`
-4. `npm run dev`
+## How it works
 
-For a production Replit deployment:
-- Set `COMPANIES_HOUSE_API_KEY` as a Secret.
-- Run `npm run build && npm start`.
-- The Express server serves the built Vite app.
+| Discover | Enrich | Prioritise |
+| --- | --- | --- |
+| Search and sync newly incorporated companies from the official Companies House API. | Review company details, officers, owners, filings and contact information found on public business pages. | Compare explainable lead scores, update lead status, filter results and export your shortlist to CSV. |
 
-Without an API key, the app still runs with demo data so the UI can be presented.
+## Built for practical prospecting
+
+- **A clear view of your pipeline** — search and filter by company, industry and incorporation date; track lead status at a glance.
+- **Useful company context** — view Companies House profiles, directors and officers, persons with significant control, filing history and outstanding charges.
+- **Public contact discovery** — find visible email addresses on a company website and keep the source page alongside the result.
+- **Explainable lead scoring** — see which signals add to or reduce each company's score; scoring is calculated on the server.
+- **Easy handoff** — export matching companies as CSV for follow-up in your workflow.
+
+### What goes into a lead score?
+
+Scores range from **0–100**. Signals include website and public email availability, industry, incorporation recency, active officers, identified owners and overdue filings. Inactive companies score zero. The company panel shows the reasons behind each score.
+
+## Responsible data discovery
+
+Email addresses are **never guessed**. The app only records addresses found on publicly accessible business pages and saves the source URL. It does not bypass authentication, robots controls, paywalls or private areas. The Companies House API key is kept on the backend.
+
+## Built with
+
+| Layer | Technology |
+| --- | --- |
+| Server | Node.js, Express |
+| Frontend | Vite, vanilla JavaScript |
+| Database | SQLite with `better-sqlite3` |
+| Company data | Official Companies House REST API |
+| Website enrichment | Server-side HTML parsing |
+
+## Getting started
+
+### Requirements
+
+- Node.js and npm
+- A Companies House API key for live company searches
+
+### Run locally
+
+```bash
+git clone https://github.com/PamodaW/uk-business-intelligence.git
+cd uk-business-intelligence
+npm install
+cp .env.example .env
+```
+
+Add your API key to `.env`:
+
+```dotenv
+COMPANIES_HOUSE_API_KEY=your_api_key
+```
+
+Start the app:
+
+```bash
+npm run dev
+```
+
+For a production build, run `npm run build` followed by `npm start`. The Express server serves the built frontend. Set `COMPANIES_HOUSE_API_KEY` in your deployment environment.
 
 ## API
-- `GET /api/health`
-- `GET /api/companies?query=&category=&location=&from=&to=&limit=`
-- `GET /api/companies/:number`
-- `POST /api/companies/sync`
-- `POST /api/companies/:number/enrich`
-- `POST /api/companies/:number/companies-house`
-- `PATCH /api/leads/:number`
-- `GET /api/export.csv`
 
-## Email
-For a company with a discoverable website, the backend checks the homepage and common contact/about pages and extracts public `mailto:` links and visible email addresses. It records the source URL. It does not infer `info@`, `hello@`, etc.
-
-## Companies House
-The live integration uses the official Companies House API. The API key stays on the backend.
-
-Besides the new-company search, `POST /api/companies/:number/companies-house` (the **Fetch Companies House Data** buttons in the UI) pulls, for one company:
-- the company profile (status, accounts and confirmation-statement due dates and overdue flags)
-- directors and officers, including resigned ones
-- persons with significant control (owners)
-- the five most recent filings and the total filing count
-- the number of outstanding charges
-
-That is 4-5 API calls per company. Companies House allows 600 requests per 5 minutes, so the server spaces its calls out (and retries on `429`); fetching a batch of 100 companies takes a few minutes. Companies that are exempt from the PSC register or have no charges are handled without errors.
-
-## Lead score
-`lead_score` (0-100) is computed on the server by `server/scoring.js` and recomputed whenever a company is synced, enriched, edited or has Companies House data fetched. It is not editable through the API. Each point is listed in `score_reasons` and shown in the company panel.
-
-| Signal | Points |
-|---|---|
-| Website found | +15 |
-| Public email found | +25 |
-| Technology company / other known industry | +15 / +8 |
-| Incorporated within 30 / 90 / 180 / 365 days | +20 / +14 / +8 / +4 |
-| 2+ active officers / 1 active officer | +15 / +7 |
-| Owner (PSC) identified | +10 |
-| Overdue accounts or confirmation statement | -10 |
-
-Companies whose status is anything other than `active` (dissolved, in liquidation, etc.) score 0. Officer and PSC signals only count once Companies House data has been fetched. The weights and target industries are constants at the top of `server/scoring.js`.
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Check server health |
+| `GET` | `/api/companies` | List and filter companies |
+| `GET` | `/api/companies/:number` | Get a company profile |
+| `POST` | `/api/companies/sync` | Sync companies from Companies House |
+| `POST` | `/api/companies/:number/enrich` | Find publicly listed contact details |
+| `POST` | `/api/companies/:number/companies-house` | Fetch detailed Companies House records |
+| `PATCH` | `/api/leads/:number` | Update a lead's status |
+| `GET` | `/api/export.csv` | Export filtered results |
 
 ## Tests
-`npm test` runs the scoring unit tests with Node's built-in test runner.
+
+Run the scoring tests with Node's built-in test runner:
+
+```bash
+npm test
+```
+
+---
+
+<div align="center">
+  <sub>Built by <a href="https://github.com/PamodaW">Pamoda Wijesinghe</a> · <a href="LICENSE">MIT License</a></sub>
+</div>
