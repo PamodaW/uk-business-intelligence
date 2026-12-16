@@ -1,6 +1,14 @@
 # UK Business Intelligence
 
-A senior-facing prospecting dashboard for newly incorporated UK companies.
+A senior-facing prospecting dashboard for discovering, enriching and scoring newly incorporated UK companies.
+
+## Live demo
+
+[![Open UK Business Intelligence](docs/dashboard-preview.png)](https://uk-business-intelligence.onrender.com/)
+
+**[View the live application](https://uk-business-intelligence.onrender.com/)**
+
+The dashboard combines Companies House data, public website contact discovery and lead scoring to help identify promising UK business opportunities.
 
 ## Stack
 - Node.js + Express
