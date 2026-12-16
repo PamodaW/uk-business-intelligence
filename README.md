@@ -4,7 +4,7 @@
   <p>A focused prospecting dashboard for discovering, understanding and prioritising newly incorporated UK businesses.</p>
 
   <p>
-    <a href="https://uk-business-intelligence.onrender.com/" target="_blank"><strong>🚀 Open the live app</strong></a>
+    <a href="https://uk-business-intelligence.onrender.com/"  target="_blank" ><strong>🚀 Open the live app</strong></a>
     &nbsp;·&nbsp;
     <a href="#getting-started">Get started locally</a>
     &nbsp;·&nbsp;
