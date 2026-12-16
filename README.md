@@ -1,6 +1,4 @@
 <div align="center">
-  <img src="branding/logo-full.png" alt="UK Business Intelligence" width="300">
-
   <h1>Turn new company data into your next opportunity.</h1>
 
   <p>A focused prospecting dashboard for discovering, understanding and prioritising newly incorporated UK businesses.</p>
